@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Market Prediction Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📈 Market Prediction Calculator</h1>
+
+    <!-- ========================= -->
+    <!-- FII DATA -->
+    <!-- ========================= -->
+
+    <section class="card">
+
+        <h2>FII DATA</h2>
+
+        <div class="grid">
+
+            <div class="input-group">
+                <label>Future Buy / Sell (Cr)</label>
+                <input type="number" id="futureAmount">
+            </div>
+
+            <div class="input-group">
+                <label>Future OI Change</label>
+                <input type="number" id="futureOI">
+            </div>
+
+            <div class="input-group">
+                <label>Call OI Change</label>
+                <input type="number" id="callOI">
+            </div>
+
+            <div class="input-group">
+                <label>Put OI Change</label>
+                <input type="number" id="putOI">
+            </div>
+
+            <div class="input-group">
+                <label>FII Cash (Cr)</label>
+                <input type="number" id="cash">
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- OPTION DATA -->
+    <!-- ========================= -->
+
+    <section class="card">
+
+        <h2>OPTION DATA</h2>
+
+        <div class="grid">
+
+            <div class="input-group">
+                <label>PCR</label>
+                <input type="number" step="0.01" id="pcr">
+            </div>
+
+            <div class="input-group">
+                <label>Spot Price</label>
+                <input type="number" id="spot">
+            </div>
+
+            <div class="input-group">
+                <label>Max Pain</label>
+                <input type="number" id="maxPain">
+            </div>
+
+            <div class="input-group">
+
+                <label>Distance %</label>
+
+                <input
+                        type="text"
+                        id="distance"
+                        readonly>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- INDIA VIX -->
+    <!-- ========================= -->
+
+    <section class="card">
+
+        <h2>INDIA VIX</h2>
+
+        <div class="grid">
+
+            <div class="input-group">
+
+                <label>VIX Change %</label>
+
+                <input type="number" step="0.01" id="vix">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- MARKET EXHAUSTION -->
+    <!-- ========================= -->
+
+    <section class="card">
+
+        <h2>MARKET EXHAUSTION</h2>
+
+        <div class="grid">
+
+            <div class="input-group">
+
+                <label>Today's Nifty % Move</label>
+
+                <input type="number" step="0.01" id="niftyMove">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>High</label>
+
+                <input type="number" id="high">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Low</label>
+
+                <input type="number" id="low">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Close</label>
+
+                <input type="number" id="close">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Close Position %</label>
+
+                <input type="text" id="closePosition" readonly>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- TECHNICAL -->
+    <!-- ========================= -->
+
+    <section class="card">
+
+        <h2>TECHNICAL INDICATORS</h2>
+
+        <div class="technical-grid">
+
+            <label>
+                Above 20 EMA
+                <select id="ema20">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </label>
+
+            <label>
+                Above 50 EMA
+                <select id="ema50">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </label>
+
+            <label>
+                RSI > 55
+                <select id="rsi">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </label>
+
+            <label>
+                ADX > 25
+                <select id="adx">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </label>
+
+            <label>
+                Volume > 20 DMA
+                <select id="volume">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </label>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- BUTTON -->
+    <!-- ========================= -->
+
+    <div class="buttonBox">
+
+        <button id="calculateBtn">
+
+            Calculate Prediction
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- RESULT -->
+    <!-- ========================= -->
+
+    <section class="result-card">
+
+        <h2>Prediction Result</h2>
+
+        <div class="scoreBox">
+
+            <span id="finalScore">
+
+                0
+
+            </span>
+
+            <small>/100</small>
+
+        </div>
+
+        <div class="progress">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <h3 id="signal">
+
+            Waiting...
+
+        </h3>
+
+        <h4 id="confidence">
+
+            -
+
+        </h4>
+
+        <p id="recommendation">
+
+            Enter values and press Calculate
+
+        </p>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- BREAKDOWN -->
+    <!-- ========================= -->
+
+    <section class="card">
+
+        <h2>Score Breakdown</h2>
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Indicator</th>
+
+                <th>Score</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody id="breakdown">
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
